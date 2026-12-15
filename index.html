@@ -393,6 +393,23 @@ body[data-mode=dark] .stc .where span{color:#A5A3FF}
 .v3fpb{position:absolute;left:50%;top:calc(var(--sat) + 78px);transform:translateX(-50%);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;display:none;white-space:nowrap}
 .v3fpb.on{display:block;animation:fade .3s}
 </style>
+<style>
+/* ---- v12：預演主角 ---- */
+.hiker{position:absolute;left:0;top:0;display:none;z-index:1;pointer-events:none;will-change:transform}
+.hiker.on{display:block}
+.hk-sh{position:absolute;left:-14px;top:-5px;width:28px;height:10px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),rgba(0,0,0,0) 70%)}
+.hk-ring{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,214,10,.9);animation:hkr 1.6s ease-out infinite}
+@keyframes hkr{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.hk-stem{position:absolute;left:-1px;top:-14px;width:2px;height:14px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,0))}
+.hk-av{position:absolute;left:-21px;top:-58px;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#0A84FF,#FF2D55);border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.4);display:grid;place-items:center;animation:hkb .42s ease-in-out infinite alternate}
+.hiker.idle .hk-av{animation:none}
+@keyframes hkb{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-3px) rotate(3deg)}}
+.hk-av svg{width:28px;height:28px}
+.hk-lb{position:absolute;left:0;top:-90px;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:700;color:#fff;padding:5px 11px;border-radius:99px;background:rgba(22,22,28,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:.5px solid rgba(255,255,255,.2);transition:background .3s}
+.hk-lb.hot{background:linear-gradient(135deg,#FF9F0A,#FF453A)}
+.hk-lb::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:rgba(22,22,28,.62);border-bottom:0}
+.hk-lb.hot::after{border-top-color:#FF6A3D}
+</style>
 
 <main>
 <!-- ============ 分頁一：週四行前 ============ -->
@@ -837,6 +854,8 @@ details.rule .src{padding:0 16px 14px;font-size:12px;color:var(--ink2)}
  <div class="v3stars" id="v3stars"></div>
  <canvas id="g3"></canvas>
  <div class="v3m" id="v3m"></div>
+ <div class="hiker" id="v3hiker"><div class="hk-sh"></div><div class="hk-ring"></div><div class="hk-stem"></div><div class="hk-av"><svg viewBox="0 0 32 32" fill="#fff"><circle cx="11" cy="7" r="2.6"/><path d="M9 11h4l1.5 6-1.5 1 1 7h-2.4l-1.1-5.5-1.5 5.5H7.6l1.6-8z"/><rect x="5.6" y="10.5" width="3.2" height="6" rx="1.4"/><circle cx="21.5" cy="8.5" r="2.3"/><path d="M19.6 12.2h3.6l1.3 5.4-1.3.9.9 6.2h-2.1l-1-4.9-1.3 4.9h-2.1l1.4-7.2z"/><rect x="16.5" y="11.8" width="2.8" height="5.4" rx="1.2"/></svg></div><div class="hk-lb" id="v3hkL">Hobee &amp; Gibee</div></div>
+
  <svg class="rpin" id="v3pin" viewBox="0 0 28 28"><path d="M14 27s9-8.6 9-15A9 9 0 0 0 5 12c0 6.4 9 15 9 15z" fill="#FF3B30" stroke="#fff" stroke-width="2"/><circle cx="14" cy="12" r="3.4" fill="#fff"/></svg>
  <div class="v3leg glass" id="v3leg"><b style="font-size:12px">真實坡度</b><span><i style="background:#FAD640"></i>15–25°</span><span><i style="background:#FF8C26"></i>25–35°</span><span><i style="background:#EB3333"></i>35° 以上</span></div>
  <div class="v3fpb glass" id="v3fpb"></div>
@@ -1611,11 +1630,12 @@ function render(){V3.raf=0;if(!V3.on||!V3.gl)return;const gl=V3.gl,cv=gl.canvas;
   gl.bindBuffer(gl.ARRAY_BUFFER,o.c);gl.enableVertexAttribArray(lc);gl.vertexAttribPointer(lc,4,gl.FLOAT,false,0,0);
   gl.uniformMatrix4fv(gl.getUniformLocation(p,'uM'),false,new Float32Array(M));gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,o.i);gl.drawElements(gl.TRIANGLES,o.n,gl.UNSIGNED_SHORT,0);
   gl.disableVertexAttribArray(lp);gl.disableVertexAttribArray(lc)};
- drawL(V3.base);gl.depthMask(false);drawL(V3.trk);drawL(V3.recB);drawL(V3.retB);gl.depthMask(true);
+ drawL(V3.base);gl.depthMask(false);drawL(V3.trk);drawL(V3.recB);drawL(V3.retB);drawL(V3.flyB);gl.depthMask(true);
  STN.forEach((s,i)=>{const q=stY(s),sp=proj(M,W3(q.x,q.y+25,q.z),cw,ch),el=V3.mks[i];if(!el)return;if(!sp){el.style.display='none';return}el.style.display='';el.style.opacity=String(Math.max(0,Math.min(1,(sp[1]-110)/50)));el.style.transform=`translate(${sp[0].toFixed(1)}px,${sp[1].toFixed(1)}px) translate(-50%,-100%)`;el.style.zIndex=String(1000-Math.round(i===V3.sel?0:10));el.classList.toggle('sel',i===V3.sel)});
  if(V3.cur){const c=V3.cur,sp=proj(M,W3(c.x,c.y+12,c.z),cw,ch);V3.me.classList.toggle('on',!!sp);if(sp){V3.me.style.transform=`translate(${sp[0].toFixed(1)}px,${sp[1].toFixed(1)}px)`}
   const vb=(360-V3.cam.az*180/Math.PI%360+360)%360;V3.me.classList.toggle('hd',heading!=null);if(heading!=null)$('#v3cone').style.transform=`rotate(${(heading-vb).toFixed(1)}deg)`}
  placeLabels(M,cw,ch);
+ if(!V3.fly&&(V3.flyPause||$('#v3hiker').classList.contains('idle'))&&$('#v3hiker').classList.contains('on')){placeHiker(flyAt(V3.flyPause?V3.flyPause.u:1))}
  $('#v3N').style.transform=`rotate(${(V3.cam.az*180/Math.PI).toFixed(1)}deg)`;
  V3.dirty=false}
 function req(){V3.dirty=true;if(!V3.raf)V3.raf=requestAnimationFrame(render)}
@@ -2181,17 +2201,28 @@ skyPhase=applySky;
 const FLY=(()=>{const P=OUT.map(p=>({x:p.x,z:p.z,e:p.e})),C=[0];for(let i=1;i<P.length;i++)C.push(C[i-1]+Math.hypot(P[i].x-P[i-1].x,P[i].z-P[i-1].z));return {P,C,L:C[C.length-1]}})();
 function flyAt(u){const d=u*FLY.L;let i=1;while(i<FLY.C.length-1&&FLY.C[i]<d)i++;const a=FLY.P[i-1],b=FLY.P[i],k=(d-FLY.C[i-1])/((FLY.C[i]-FLY.C[i-1])||1);return {x:a.x+(b.x-a.x)*k,z:a.z+(b.z-a.z)*k,e:a.e+(b.e-a.e)*k,c:d}}
 function dirAt(u,du){const a=flyAt(Math.max(0,u)),b=flyAt(Math.min(1,u+du));return Math.atan2(-(b.x-a.x),-(b.z-a.z))}
-function startFly(){exitModes();V3.fly={u:0,t0:performance.now(),dur:48000};$('#v3fly').classList.add('on');$('#v3fly').innerHTML=SVG_PAUSE;haptic();
- const p0=flyAt(0);camTo({tx:p0.x/1000,tz:p0.z/1000,ty:(ptH(p0)-BASE)*EX/1000,d:2.3,el:.44,az:dirAt(0,.04)},900);setTimeout(()=>{if(V3.fly){V3.fly.t0=performance.now();requestAnimationFrame(flyStep)}},920)}
-function flyStep(now){const F=V3.fly;if(!F||!V3.on)return;const u=Math.min(1,F.u0!=null?F.u0+(now-F.t0)/F.dur:(now-F.t0)/F.dur);F.u=u;const p=flyAt(u),c=V3.cam;
- const ty=(ptH(p)-BASE)*EX/1000,az=dirAt(u,.035);let daz=((az-c.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
- c.tx+=(p.x/1000-c.tx)*.2;c.tz+=(p.z/1000-c.tz)*.2;c.ty+=(ty-c.ty)*.2;c.az+=daz*.05;c.el+=(.42-c.el)*.05;c.d+=(2.3-c.d)*.05;
+function startFly(){const resume=V3.flyPause;exitModes(true);const u0=resume?resume.u:0;V3.flyPause=null;V3.fly={u:u0,u0,t0:performance.now(),dur:52000,lastI:-1,lastSt:-1};
+ $('#v3fly').classList.add('on');$('#v3fly').innerHTML=SVG_PAUSE;haptic();$('#v3hiker').classList.add('on');$('#v3hiker').classList.remove('idle');hkLabel('Hobee & Gibee',false);
+ const p0=flyAt(u0);if(resume){V3.fly.t0=performance.now();requestAnimationFrame(flyStep);return}
+ camTo({tx:p0.x/1000,tz:p0.z/1000,ty:(ptH(p0)-BASE)*EX/1000,d:2.3,el:.44,az:dirAt(0,.04)},900);placeHiker(p0);setTimeout(()=>{if(V3.fly){V3.fly.t0=performance.now();requestAnimationFrame(flyStep)}},920)}
+let hkT=0;function hkLabel(t,hot){const l=$('#v3hkL');l.textContent=t;l.classList.toggle('hot',!!hot)}
+function placeHiker(p){if(!V3.M)return;const cv=$('#g3'),sp=proj(V3.M,W3(p.x,ptH(p)+14,p.z),cv.clientWidth,cv.clientHeight),h=$('#v3hiker');if(!sp){h.style.opacity='0';return}h.style.opacity='1';h.style.transform=`translate(${sp[0].toFixed(1)}px,${sp[1].toFixed(1)}px)`}
+function trailTo(u){const gl=V3.gl;if(!gl)return;const d=u*FLY.L;let i=1;while(i<FLY.C.length-1&&FLY.C[i]<d)i++;const F=V3.fly||{};if(F.lastI===i&&u<1)return;F.lastI=i;
+ const pts=FLY.P.slice(0,i).concat([flyAt(u)]);if(pts.length<2){V3.flyB=null;return}const g=ribbon(pts,17,22,t=>[1,.84-.2*t,.1,.98]);
+ V3.flyB={p:buf(gl,new Float32Array(g.P)),c:buf(gl,new Float32Array(g.C)),i:buf(gl,new Uint16Array(g.I),gl.ELEMENT_ARRAY_BUFFER),n:g.I.length}}
+const planClock=k=>{const leg=k<=7.15?'1':'2u';const t=planAt(leg,k);return (leg==='1'?'Day 1 ':'Day 2 ')+hm(t)};
+function flyStep(now){const F=V3.fly;if(!F||!V3.on)return;const u=Math.min(1,F.u0+(now-F.t0)/F.dur);F.u=u;const p=flyAt(u),c=V3.cam;
+ const ty=(ptH(p)-BASE)*EX/1000,az=dirAt(Math.min(u,.985),.035);let daz=((az-c.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
+ c.tx+=(p.x/1000-c.tx)*.2;c.tz+=(p.z/1000-c.tz)*.2;c.ty+=(ty-c.ty)*.2;c.az+=daz*.05;c.el+=(.44-c.el)*.05;c.d+=(2.3-c.d)*.05;
  const k=cumToK(p.c),seg=DIFF.find(d=>k>=d.a.km&&k<=d.b.km+.001)||DIFF[DIFF.length-1];
+ const si=STN.findIndex(s=>Math.abs(s.km-k)<.06);if(si>=0&&si!==F.lastSt){F.lastSt=si;V3.sel=si;haptic();hkLabel(`抵達${STN[si].n}`,true);clearTimeout(hkT);hkT=setTimeout(()=>{if(V3.fly)hkLabel('Hobee & Gibee',false)},2200)}
  $('#v3k').innerHTML=`${k.toFixed(1)}<small>K</small>`;$('#v3e').innerHTML=`${Math.round(ptH(p)).toLocaleString()}<small>m</small>`;$('#v3d').innerHTML=`${seg.avg}<small>%</small>`;$('#v3dL').textContent='平均坡度';$('#v3bar').style.width=k/10.9*100+'%';
- $('#v3next').innerHTML=`<span style="background:${seg.lv[1]};color:#fff;border-radius:99px;padding:2px 8px;font-weight:700;font-size:12px">${seg.lv[0]}</span> ${esc(seg.a.sh)} → ${esc(seg.b.sh)}・↑${seg.up} m ↓${seg.dn} m・最陡約 ${seg.mx}%`;
- render();if(u<1)requestAnimationFrame(flyStep);else{stopFly();setTimeout(()=>{camReset();toast('預演完成','這就是你們要走的路')},600)}}
+ $('#v3next').innerHTML=`<span style="flex:none;background:${seg.lv[1]};color:#fff;border-radius:99px;padding:2px 8px;font-weight:700;font-size:12px">${seg.lv[0]}</span><div style="flex:1;line-height:1.4">${esc(seg.a.sh)} → ${esc(seg.b.sh)}・↑${seg.up} m・最陡約 ${seg.mx}%<br><span style="opacity:.7">計畫時間 ${planClock(k)}</span></div>`;
+ trailTo(u);render();placeHiker(p);
+ if(u<1)requestAnimationFrame(flyStep);else{V3.fly=null;V3.flyPause=null;$('#v3fly').classList.remove('on');$('#v3fly').innerHTML=SVG_PLAY;$('#v3hiker').classList.add('idle');hkLabel('登頂雪山主峰 3,886 m',true);haptic();say('登頂雪山主峰')}}
 const SVG_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>',SVG_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
-function stopFly(keep){if(!V3.fly)return;V3.fly=null;$('#v3fly').classList.remove('on');$('#v3fly').innerHTML=SVG_PLAY;$('#v3dL').textContent='離步道';if(!keep){}if(pos)upd3();else{$('#v3k').innerHTML='—<small>K</small>';$('#v3e').innerHTML='—<small>m</small>';$('#v3d').innerHTML='—<small>m</small>';$('#v3bar').style.width='0%';$('#v3next').textContent='點右上定位鍵開始顯示你們的位置'}}
+function pauseFly(){if(!V3.fly)return;V3.flyPause={u:V3.fly.u};V3.fly=null;$('#v3fly').classList.remove('on');$('#v3fly').innerHTML=SVG_PLAY;$('#v3hiker').classList.add('idle');hkLabel('暫停・按 ▶ 繼續',false)}
+function stopFly(){V3.fly=null;V3.flyPause=null;V3.flyB=null;V3.sel=-1;$('#v3hiker').classList.remove('on');$('#v3fly').classList.remove('on');$('#v3fly').innerHTML=SVG_PLAY;$('#v3dL').textContent='離步道';if(pos)upd3();else{$('#v3k').innerHTML='—<small>K</small>';$('#v3e').innerHTML='—<small>m</small>';$('#v3d').innerHTML='—<small>m</small>';$('#v3bar').style.width='0%';$('#v3next').textContent='點右上定位鍵開始顯示你們的位置'}req()}
 /* ---------- 前方視角 ---------- */
 function fpFrom(){if(pos){const f=trackFix(pos.latitude,pos.longitude);if(f.d<800)return {x:f.x,z:f.z,k:f.k}}const p=STN[0],[x,z]=toXY(p.lat,p.lon);return {x,z,k:0}}
 function fpUpdate(anim){if(!V3.fp)return;const o=fpFrom(),desc=legNow(new Date())==='2d';const n=nearSeg(OUT,o.x,o.z),c0=CUM[n.i]+(CUM[n.i+1]-CUM[n.i])*n.t,u0=c0/FLY.L;
@@ -2201,7 +2232,7 @@ function fpUpdate(anim){if(!V3.fp)return;const o=fpFrom(),desc=legNow(new Date()
  if(anim)camTo(t,900);else Object.assign(V3.cam,t);
  let up=0,dn=0;const a=Math.min(n.i,OUT.length-2);const steps=desc?-1:1;let acc=0;for(let j=a;j>0&&j<OUT.length-1&&acc<600;j+=steps){const q=OUT[j],r=OUT[j+steps];if(!r)break;acc+=Math.hypot(r.x-q.x,r.z-q.z)*1.13;const de=r.e-q.e;if(de>0)up+=de;else dn-=de}
  $('#v3fpb').textContent=`前方約 600 公尺：↑${Math.round(up)} m ↓${Math.round(dn)} m・${up>dn?'上坡':'下坡'}為主`;req()}
-function exitModes(){if(V3.fly)stopFly();if(V3.fp){V3.fp=false;$('#v3fp').classList.remove('on');$('#v3fpb').classList.remove('on')}}
+function exitModes(keepTrail){if((V3.fly||V3.flyPause||V3.flyB)&&!keepTrail)stopFly();else if(V3.fly)V3.fly=null;if(V3.fp){V3.fp=false;$('#v3fp').classList.remove('on');$('#v3fpb').classList.remove('on')}}
 /* ---------- 撤退路線與時間 ---------- */
 function tobler(g){return 6*Math.exp(-3.5*Math.abs(g+.05))}
 function legStats(i0,i1){let d=0,up=0,dn=0,tm=0;const s=i1>i0?1:-1;for(let j=i0;j!==i1;j+=s){const a=OUT[j],b=OUT[j+s];const h=Math.hypot(b.x-a.x,b.z-a.z)*1.13,de=b.e-a.e;d+=h;if(de>0)up+=de;else dn-=de;tm+=h/1000/(tobler(de/(h||1))*.72)}return {d,up,dn,h:tm}}
@@ -2242,7 +2273,7 @@ function placeLabels(M,cw,ch){const shown=[];const add=(el,sp,pri)=>{if(!sp){el.
  const pan=(dx,dy)=>{const c=V3.cam,k=c.d*.0016,s=Math.sin(c.az),co=Math.cos(c.az);c.tx-=(dx*co+dy*s)*k;c.tz-=(-dx*s+dy*co)*k;V3.follow=false;$('#v3loc').classList.remove('on')};
  const momentum=()=>{const c=V3.cam;vel.az*=.93;vel.el*=.9;vel.px*=.9;vel.py*=.9;c.az+=vel.az;c.el=Math.max(.1,Math.min(1.5,c.el+vel.el));if(Math.abs(vel.px)+Math.abs(vel.py)>.05)pan(vel.px,vel.py);render();
   if(Math.abs(vel.az)>.0004||Math.abs(vel.el)>.0004||Math.abs(vel.px)+Math.abs(vel.py)>.05)mom=requestAnimationFrame(momentum);else mom=0};
- document.addEventListener('pointerdown',e=>{if(e.target!==cv())return;cancelAnimationFrame(mom);mom=0;V3.tw=null;if(V3.fly){V3.fly.u0=V3.fly.u;stopFly(true)}
+ document.addEventListener('pointerdown',e=>{if(e.target!==cv())return;cancelAnimationFrame(mom);mom=0;V3.tw=null;if(V3.fly)pauseFly();
   cv().setPointerCapture&&cv().setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});last=mid();moved=0;vel={az:0,el:0,px:0,py:0}});
  document.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const m=mid();if(!last){last=m;return}const c=V3.cam,dx=m.x-last.x,dy=m.y-last.y;moved+=Math.abs(dx)+Math.abs(dy);
   if(moved>6&&V3.fp){V3.fp=false;$('#v3fp').classList.remove('on');$('#v3fpb').classList.remove('on')}
@@ -2267,7 +2298,7 @@ $('#v3tC').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(
   V3.time=k==='rise'?+rs:k==='set'?+st:+T(d,'12:00')}
  const from=+$('#v3tR').value;applySky();paintTime();req()});
 /* ---------- 側邊按鈕 ---------- */
-$('#v3fly').onclick=()=>{if(V3.fly){V3.fly.u0=V3.fly.u;stopFly(true);haptic();return}if(V3.flyU!=null){}startFly()};
+$('#v3fly').onclick=()=>{haptic();if(V3.fly){pauseFly();return}startFly()};
 $('#v3fp').onclick=()=>{haptic();if(V3.fp){exitModes();camReset();return}exitModes();hideRetreat();V3.fp=true;$('#v3fp').classList.add('on');$('#v3fpb').classList.add('on');fpUpdate(true)};
 $('#v3sun').onclick=()=>{haptic();V3.shadeOn=!V3.shadeOn;$('#v3sun').classList.toggle('on',V3.shadeOn);$('#v3time').classList.toggle('on',V3.shadeOn);
  if(V3.shadeOn){paintTime();if(DEM)computeShadow();else toast('需要 3D 地形資料','下載地形後才能顯示山的陰影')}else{if(V3.mesh){const gl=V3.gl;gl.bindBuffer(gl.ARRAY_BUFFER,V3.mesh.s);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V3.mesh.nv).fill(1),gl.DYNAMIC_DRAW)}V3.time=null;applySky()}req()};
