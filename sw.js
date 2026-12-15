@@ -1,17 +1,21 @@
 /* 麻麻嚕嚕・雪山主東峰 離線快取 */
-const CACHE='mmll-xueshan-v2';
+const CACHE='mmll-xueshan-v6';
 const SHELL=['./','./index.html','./manifest.webmanifest','./apple-touch-icon.png','./favicon-32.png','./icon-192.png','./icon-512.png','./maskable-512.png'];
 
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=='mmll-dem').map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
 self.addEventListener('fetch',e=>{
   const req=e.request;
   if(req.method!=='GET')return;
   const url=new URL(req.url);
+  if(url.hostname==='s3.amazonaws.com'&&url.pathname.indexOf('/elevation-tiles-prod/')===0){ // 3D 地形圖磚：快取優先
+    e.respondWith(caches.open('mmll-dem').then(async c=>{const hit=await c.match(req);if(hit)return hit;const res=await fetch(req);if(res&&res.ok)c.put(req,res.clone());return res}));
+    return;
+  }
   if(url.origin!==self.location.origin)return; // 即時天氣等外部連線直接走網路
   const isPage=req.mode==='navigate';
   e.respondWith((async()=>{
