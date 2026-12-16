@@ -71,6 +71,30 @@ a{color:var(--blue);text-decoration:none}
 .pmv-bot span{flex:1;line-height:1.4}
 .pmv-bot button{color:#FF453A;font-size:15px;min-height:40px;padding:0 4px}
 body.eco .pmt{box-shadow:none}
+
+/* ---- 報平安簡訊編輯 ---- */
+.sms-hd{display:flex;align-items:center;gap:8px}
+.sms-hd>b{font-size:16px}
+.sms-tag{font-size:11px;font-weight:600;color:var(--blue);background:rgba(0,122,255,.12);border-radius:99px;padding:2px 7px;opacity:0;transform:scale(.8);transition:opacity .25s,transform .25s}
+.sms-tag.on{opacity:1;transform:none}
+.sms-hd .sp{flex:1}
+.sms-ed{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 12px;border-radius:99px;font-size:14px;font-weight:600;background:var(--fill);color:var(--blue);transition:background .2s,color .2s}
+.sms-ed svg{width:14px;height:14px}
+.sms-ed.on{background:var(--blue);color:#fff}
+.sms-ta{display:block;width:100%;border:0;resize:none;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);overflow:hidden;box-shadow:inset 0 0 0 2px var(--blue);-webkit-user-select:text;user-select:text;min-height:120px}
+.sms-ta:focus{outline:none}
+.sms-tools{display:flex;flex-wrap:wrap;gap:8px;margin:-2px 0 10px;align-items:center}
+.sms-tools .chipb{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 11px;border-radius:99px;background:var(--fill);color:var(--ink);font-size:13px;font-weight:500}
+.sms-tools .chipb svg{width:13px;height:13px;color:var(--blue)}
+.sms-tools .rst{color:var(--red);font-size:13px;font-weight:600;min-height:32px;padding:0 4px}
+[hidden]{display:none!important}
+.sms-hd>b{white-space:nowrap}
+.sms-ed{white-space:nowrap;flex:none}
+.sms-kind{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:34px;padding:0 12px;border-radius:99px;background:var(--fill);font-size:14px;position:relative;max-width:100%}
+.sms-kind span{color:var(--ink2)}
+.sms-kind select{appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;font-weight:600;color:var(--blue);padding:0;outline:none}
+.sms-kind svg{width:11px;height:8px;color:var(--blue);flex:none}
+.sms-hint{flex:1 1 160px;font-size:12px;color:var(--ink2);line-height:1.4}
 </style>
 </head>
 <body data-mode="light">
@@ -713,7 +737,7 @@ body[data-mode=dark] .tag.gr{color:var(--green)}
 .field label{flex:none;width:52px;font-size:15px;color:var(--ink2)}
 .field input,.field select{flex:1;border:0;background:transparent;font-size:16px;padding:6px 0;outline:none;width:100%}
 .field select{appearance:none;-webkit-appearance:none}
-.msg{background:var(--card2);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;margin:10px 0}
+.msg{background:var(--card2);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;margin:10px 0;white-space:pre-wrap}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .acts .btn{flex:1 1 140px}
 .tel{display:flex;align-items:center;gap:12px;padding:11px 14px;position:relative}
@@ -787,8 +811,11 @@ details.rule .src{padding:0 16px 14px;font-size:12px;color:var(--ink2)}
  </div>
 
  <div class="grp" style="padding:14px">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:16px">報平安簡訊</b><select id="smsKind" class="btn sm" style="border:0;appearance:none;-webkit-appearance:none;text-align:center"></select></div>
+  <div class="sms-hd"><b>報平安簡訊</b><span class="sms-tag" id="smsTag">已自訂</span><span class="sp"></span><button class="sms-ed tap" id="smsEd" aria-label="編輯簡訊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>編輯</span></button></div>
+  <label class="sms-kind tap"><span>情境</span><select id="smsKind" aria-label="報平安情境"></select><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></label>
   <div class="msg" id="smsText"></div>
+  <textarea class="msg sms-ta" id="smsTa" rows="4" hidden aria-label="編輯報平安簡訊"></textarea>
+  <div class="sms-tools" id="smsTools" hidden><button class="chipb tap" data-ins="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>時間</button><button class="chipb tap" data-ins="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>目前位置</button><button class="chipb tap" data-ins="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12.5l-8 8-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z"/></svg>兩人狀況良好</button><div class="sms-hint">開頭時間會在複製或傳送時自動更新；每種情境各自保存。</div><button class="rst tap" id="smsRst">還原預設</button></div>
   <div class="acts"><button class="btn g tap" id="bCopy">一鍵複製簡訊</button><a class="btn tap" id="bSms" href="#">開啟簡訊</a><a class="btn tap" id="bCall" href="#">撥給留守人</a></div>
   <div class="small muted" style="margin-top:8px" id="leaveNum"></div>
  </div>
@@ -1034,6 +1061,7 @@ body.redm #red,body.redm #gray{display:block}
 
 <script>
 {
+const SMSE={on:false};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fmtPh=p=>{const d=String(p).replace(/\D/g,'');return /^09\d{8}$/.test(d)?d.replace(/(\d{4})(\d{3})(\d{3})/,'$1-$2-$3'):p};
 const nbx=h=>h.replace(/7-ELEVEN/g,'<span style="white-space:nowrap">7-ELEVEN</span>');
@@ -1441,11 +1469,13 @@ async function loadWx(){
 
 /* ---------- 安全分頁 ---------- */
 const SMS=[['start','起登'],['camp','抵達三六九營地'],['east','登頂東峰'],['main','登頂主峰'],['down','平安下山・解除留守'],['home','平安到家']];
-function smsText(){const k=$('#smsKind').value,nowT=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});
- const m={start:'已在雪山登山口起登',camp:'已抵達三六九臨時營地紮營',east:'已登頂雪山東峰',main:'已登頂雪山主峰，準備下撤',down:'已平安回到雪山登山口，請解除留守',home:'已平安到家'}[k];
- return `【麻麻嚕嚕報平安】${nowT} Hobee（黃禾嘉）& Gibee（鄧韻潔）${m}。雪山主東峰・入園證 S115038679。若 12/19 18:00 前仍未收到下山訊息，請撥 119 或雪霸處 037-996100 通報。`}
+function smsText(){if(SMSE.on)return smsFresh($('#smsTa').value.trim()||smsDefault());const c=smsCus($('#smsKind').value);return c?smsFresh(c):smsDefault()}
+function smsDefault(){const k=$('#smsKind').value,nowT=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});
+ const m={start:'已於雪山登山口起登',camp:'已抵達三六九臨時營地紮營',east:'已登上雪山東峰',main:'已登上雪山主峰，準備下撤',down:'已平安返回雪山登山口，請解除留守',home:'已平安返家'}[k];
+ return `【報平安】${smsStamp()} 黃禾嘉、鄧韻潔${m}。\n行程：雪山主東峰（入園許可證 S115038679）。\n如 12/19 18:00 前未收到下山訊息，請撥 119 或雪霸國家公園管理處 037-996100 通報。`}
+function smsStamp(){const d=new Date();return `${d.getMonth()+1}/${d.getDate()} `+d.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false})}
 function renderSms(){const lv=ST.meta.leave||DEF_LEAVE,ph=(lv.phone||'').replace(/[^\d+]/g,''),t=smsText();
- $('#smsText').textContent=t;$('#bSms').href=`sms:${ph}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(t)}`;$('#bCall').href='tel:'+ph;
+ $('#smsText').textContent=t;if(typeof renderSmsMeta==='function'&&$('#smsTag'))renderSmsMeta();$('#bSms').href=`sms:${ph}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(t)}`;$('#bCall').href='tel:'+ph;
  $('#leaveNum').textContent=lv.name||lv.phone?`留守人：${lv.name||''} ${fmtPh(lv.phone||'')}（若按鈕在此環境無法開啟，請直接撥打這個號碼）`:'尚未設定留守人';}
 function renderLeave(){const lv=ST.meta.leave||DEF_LEAVE;
  if(document.activeElement!==$('#lvName'))$('#lvName').value=lv.name||'';
@@ -2471,6 +2501,32 @@ $('#pmvDel').onclick=()=>confirmBox('移除這支手機上的許可證？','只�
 {let lt=0;$('#pmvSc').addEventListener('pointerup',e=>{if(e.target.tagName!=='IMG')return;const n=Date.now();if(n-lt<300){const sc=$('#pmvSc'),r=e.target.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;const z=!sc.classList.contains('z');sc.classList.toggle('z',z);haptic();if(z)requestAnimationFrame(()=>setTimeout(()=>{const im=e.target;sc.scrollLeft=im.offsetWidth*fx-sc.clientWidth/2;sc.scrollTop=im.offsetHeight*fy-sc.clientHeight/2},300));lt=0}else lt=n})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pmv').classList.contains('on'))closePermit()});
 pmtLoad();
+
+
+/* ---------- 報平安簡訊編輯 ---------- */
+function smsCus(k){const v=ST.meta['sms_'+k];return v&&v.txt?v.txt:null}
+function smsFresh(t){return t.replace(/(【[^】]*報平安】)\s*(?:\d{1,2}\/\d{1,2}\s*)?\d{1,2}:\d{2}/,(m,a)=>a+smsStamp())}
+function smsGrow(){const ta=$('#smsTa');ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'}
+function smsSaveEdit(){const k=$('#smsKind').value,ta=$('#smsTa'),v=ta.value.trim();const def=smsDefault();
+ const txt=(!v||v===def)?'':v;const cur=smsCus(k)||'';if(txt===cur)return;
+ ST.meta['sms_'+k]={id:'sms_'+k,txt,t:Date.now()};save();push('meta','sms_'+k,ST.meta['sms_'+k])}
+function smsEdit(on){SMSE.on=on;const ta=$('#smsTa'),b=$('#smsEd');
+ if(on){ta.value=smsText();ta.hidden=false;$('#smsText').hidden=true;$('#smsTools').hidden=false;b.classList.add('on');b.lastElementChild.textContent='完成';smsGrow();ta.focus({preventScroll:true});try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}}
+ else{smsSaveEdit();ta.hidden=true;$('#smsText').hidden=false;$('#smsTools').hidden=true;b.classList.remove('on');b.lastElementChild.textContent='編輯';ta.blur();renderSms()}
+ haptic()}
+function smsIns(t){const ta=$('#smsTa'),a=ta.selectionStart??ta.value.length,z=ta.selectionEnd??a;ta.value=ta.value.slice(0,a)+t+ta.value.slice(z);const p=a+t.length;ta.focus({preventScroll:true});try{ta.setSelectionRange(p,p)}catch(e){}smsGrow();smsSaveEdit();renderSmsMeta();haptic()}
+function renderSmsMeta(){const k=$('#smsKind').value;$('#smsTag').classList.toggle('on',!!(SMSE.on?($('#smsTa').value.trim()&&$('#smsTa').value.trim()!==smsDefault()):smsCus(k)));$('#smsRst').style.visibility=smsCus(k)||(SMSE.on&&$('#smsTa').value.trim()!==smsDefault())?'visible':'hidden'}
+$('#smsEd').onclick=()=>smsEdit(!SMSE.on);
+{let tm;$('#smsTa').addEventListener('input',()=>{smsGrow();renderSmsMeta();clearTimeout(tm);tm=setTimeout(()=>{smsSaveEdit();renderSms()},500)})}
+$('#smsTools').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('#smsTools').addEventListener('click',e=>{const b=e.target.closest('[data-ins]');if(!b)return;const w=b.dataset.ins;
+ if(w==='time')smsIns(new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false}));
+ else if(w==='ok')smsIns('兩人狀況良好。');
+ else if(w==='loc'){const p=pos||LASTFIX;if(!p){try{startGeo()}catch(err){}toast('正在定位','取得位置後再按一次「目前位置」');return}
+  const f=trackFix(p.latitude,p.longitude);smsIns(`目前位置 ${p.latitude.toFixed(5)}, ${p.longitude.toFixed(5)}${f&&f.d<1500?`（步道約 ${f.k.toFixed(1)}K）`:''}。`)}});
+$('#smsRst').onclick=()=>{const k=$('#smsKind').value;ST.meta['sms_'+k]={id:'sms_'+k,txt:'',t:Date.now()};save();push('meta','sms_'+k,ST.meta['sms_'+k]);
+ if(SMSE.on){$('#smsTa').value=smsDefault();smsGrow()}renderSms();haptic()};
+$('#smsKind').addEventListener('change',()=>{if(SMSE.on){$('#smsTa').value=smsText();smsGrow()}renderSmsMeta()});
 
 }
 </script>
