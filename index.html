@@ -26,6 +26,51 @@ a{color:var(--blue);text-decoration:none}
 .tap{transition:transform .16s cubic-bezier(.3,.7,.4,1.4),opacity .16s}
 .tap:active{transform:scale(.96);opacity:.82}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- 入園許可證 ---- */
+.pmt{border-radius:22px;overflow:hidden;background:var(--card);margin-bottom:14px;box-shadow:0 14px 34px -22px rgba(10,60,40,.55);transition:background .35s}
+.pmt-h{position:relative;padding:16px 18px 18px;color:#fff;background:linear-gradient(140deg,#0E5A43,#13795B 55%,#2C8C6A);overflow:hidden}
+.pmt-h svg.bgm{position:absolute;right:-8px;bottom:-6px;width:170px;height:80px;opacity:.22;pointer-events:none}
+.pmt-k{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;opacity:.88}
+.pmt-n{display:flex;align-items:center;gap:10px;margin-top:10px}
+.pmt-n b{font:700 30px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.pmt-cp{width:32px;height:32px;border-radius:99px;display:grid;place-items:center;background:rgba(255,255,255,.18);color:#fff;flex:none}
+.pmt-cp svg{width:16px;height:16px}
+.pmt-cp.ok{background:#fff;color:#13795B}
+.pmt-s{margin-top:8px;font-size:14px;opacity:.9}
+.pmt-cut{position:relative;height:0;border-top:1.5px dashed var(--sep);margin:0 16px}
+.pmt-cut::before,.pmt-cut::after{content:"";position:absolute;top:-10px;width:20px;height:20px;border-radius:50%;background:var(--bg);transition:background .35s}
+.pmt-cut::before{left:-26px}.pmt-cut::after{right:-26px}
+.pmt-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;padding:14px 18px 4px}
+.pmt-g span{display:block;font-size:12px;color:var(--ink2);margin-bottom:2px}
+.pmt-g b{font-weight:600;font-size:16px}
+.pmt-f{padding:12px 18px 16px}
+.pmt-file{display:flex;align-items:center;gap:12px;background:var(--fill);border-radius:14px;padding:10px 12px;margin-bottom:10px;width:100%;text-align:left;color:var(--ink)}
+.pmt-file .th{width:44px;height:56px;border-radius:6px;flex:none;background:#fff center/cover no-repeat;box-shadow:0 0 0 .5px var(--sep),0 2px 6px rgba(0,0,0,.12);display:grid;place-items:center;color:#FF3B30;font:800 11px/1 -apple-system,system-ui}
+.pmt-file .tx{flex:1;min-width:0}
+.pmt-file .tx b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmt-file .tx span{font-size:13px;color:var(--ink2)}
+.pmt-btns{display:flex;gap:10px}
+.pmt-btns .btn{flex:1}
+.pmt-btns .btn.q{flex:0 0 auto}
+.pmt-note{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--ink2);margin-top:10px}
+.pmt-note svg{flex:none;width:15px;height:15px;margin-top:2px;color:var(--green)}
+/* 檢視器 */
+.pmv{position:fixed;inset:0;z-index:90;background:#000;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.pmv.on{opacity:1;visibility:visible;transition:opacity .3s}
+.pmv-top{display:flex;align-items:center;gap:8px;padding:calc(var(--sat) + 8px) 12px 8px;color:#fff;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);position:relative;z-index:2}
+.pmv-top b{flex:1;text-align:center;font-size:17px;font-weight:600}
+.pmv-top button{min-width:60px;min-height:40px;color:#0A84FF;font-size:17px}
+.pmv-top button.l{text-align:left}.pmv-top button.r{text-align:right;font-weight:600}
+.pmv-sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;display:flex;align-items:safe center;justify-content:safe center;transform:scale(.96);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.pmv.on .pmv-sc{transform:none}
+.pmv-sc img{display:block;flex:none;width:100%;height:auto;max-width:none;transition:width .28s cubic-bezier(.2,.8,.2,1)}
+.pmv-sc.z img{width:230%}
+.pmv-sc iframe{width:100%;height:100%;border:0;background:#fff}
+.pmv-bot{display:flex;gap:10px;padding:10px 16px calc(var(--sab) + 12px);background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:rgba(255,255,255,.7);font-size:13px;align-items:center}
+.pmv-bot span{flex:1;line-height:1.4}
+.pmv-bot button{color:#FF453A;font-size:15px;min-height:40px;padding:0 4px}
+body.eco .pmt{box-shadow:none}
 </style>
 </head>
 <body data-mode="light">
@@ -447,7 +492,7 @@ body[data-mode=dark] .stc .where span{color:#A5A3FF}
  <div class="pv on" data-pv-v="list">
  <div class="cat-dots" id="catDots"></div>
  <div id="prepList"></div>
- <p class="small muted" style="margin:18px 6px 0">項目往右滑可完成、往左滑可指定「嚕嚕 Hobee」或「嚕妹 Gibee」負責；左右滑動空白處切換分頁。兩人各自要背的清單在「裝備安全」分頁。</p>
+ <p class="small muted" style="margin:18px 6px 0">項目往右滑可完成、往左滑可指定「嚕嚕 Hobee」或「嚕妹 Gibee」負責；左右滑動空白處切換分頁。兩人各自要背的清單在上方「裝備分配」。</p>
  </div>
  <div class="pv" data-pv-v="food">
  <div class="sh"><b>兩人份伙食明細</b><span id="foodNum"></span></div>
@@ -473,7 +518,7 @@ body[data-mode=dark] .stc .where span{color:#A5A3FF}
 .hero svg.ill{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .hero-in{padding:22px 20px 20px;display:flex;flex-direction:column;min-height:300px}
 .hero .kick{font-size:15px;font-weight:600;opacity:.92;display:flex;align-items:center;gap:6px}
-.hero h2{font-size:30px;font-weight:700;margin:4px 0 0;line-height:1.1;text-shadow:0 1px 12px rgba(0,0,0,.18)}
+.hero h2{font-size:30px;font-weight:700;margin:4px 0 0;line-height:1.1;text-shadow:0 1px 2px rgba(0,0,0,.18),0 2px 16px rgba(0,0,0,.32)}
 .cd{display:flex;gap:8px;margin-top:auto}
 .cd div{flex:1;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:14px;padding:10px 4px 8px;text-align:center;border:.5px solid rgba(255,255,255,.22)}
 .cd b{display:block;font-size:30px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
@@ -485,6 +530,7 @@ body[data-mode=dark] .stc .where span{color:#A5A3FF}
 .kv .w{grid-column:1/-1}
 .kv span{display:block;font-size:12px;color:var(--ink2);margin-bottom:2px}
 .kv b{font-weight:600;font-size:16px}
+.kv .nk{display:block;font-style:normal;font-weight:500;font-size:13px;color:var(--ink2);margin-top:1px}
 .wx-now{display:flex;align-items:center;gap:14px}
 .wx-now b{font-size:44px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
 .wx-d{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:.5px solid var(--sep);font-size:15px;font-variant-numeric:tabular-nums}
@@ -543,16 +589,31 @@ body[data-mode=dark] .tag.gr{color:var(--green)}
  </div>
 
  <div id="turnO"></div>
+ <div class="sh"><b>入園許可證</b><span>報到・離園出示</span></div>
+ <div class="pmt" id="pmt">
+  <div class="pmt-h">
+   <svg class="bgm" viewBox="0 0 170 80" fill="#fff"><path d="M0 80 L46 26 L70 50 L98 12 L136 56 L152 40 L170 60 V80Z"/></svg>
+   <div class="pmt-k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>雪霸國家公園・生態保護區入園許可證</div>
+   <div class="pmt-n"><b>S115038679</b><button class="pmt-cp tap" id="pmtCp" aria-label="複製許可證編號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div>
+   <div class="pmt-s">(3級) 雪山主峰多日行程</div>
+  </div>
+  <div class="pmt-g" style="padding-top:16px">
+   <div><span>入園日期</span><b>12/18 五 – 12/19 六</b></div>
+   <div><span>核准人數</span><b>2 人</b></div>
+   <div><span>營地</span><b>三六九臨時營地</b></div>
+   <div><span>營位</span><b>23、24</b></div>
+  </div>
+  <div class="pmt-cut" style="margin-top:12px"></div>
+  <div class="pmt-f" id="pmtF"></div>
+ </div>
+ <input type="file" id="pmtIn" accept="application/pdf,image/*" hidden>
+
  <div class="sh"><b>隊伍資訊</b></div>
  <div class="kv">
   <div><span>隊名</span><b>麻麻嚕嚕</b></div>
   <div><span>人數・腳程</span><b>2 人・1.0x 正常</b></div>
-  <div><span>隊長</span><b>黃禾嘉（嚕嚕 Hobee）</b></div>
-  <div><span>隊員</span><b>鄧韻潔（嚕妹 Gibee）</b></div>
-  <div><span>入園證編號</span><b>S115038679</b></div>
-  <div><span>營地・營位</span><b>三六九臨時營地 23、24</b></div>
-  <div><span>路線</span><b>(3級) 雪山主峰多日行程</b></div>
-  <div><span>核准</span><b>2 人・12/18–12/19</b></div>
+  <div><span>隊長</span><b>黃禾嘉<i class="nk">嚕嚕 Hobee</i></b></div>
+  <div><span>隊員</span><b>鄧韻潔<i class="nk">嚕妹 Gibee</i></b></div>
   <div class="w"><span>交通</span><b>自駕 Skoda Fabia（起點：住家）</b></div>
  </div>
 
@@ -944,6 +1005,12 @@ details.rule .src{padding:0 16px 14px;font-size:12px;color:var(--ink2)}
  </div>
 </div>
 
+
+<div class="pmv" id="pmv" role="dialog" aria-modal="true" aria-label="入園許可證">
+ <div class="pmv-top"><button class="l tap" id="pmvShare">分享</button><b>入園許可證</b><button class="r tap" id="pmvX">完成</button></div>
+ <div class="pmv-sc" id="pmvSc"></div>
+ <div class="pmv-bot"><span id="pmvTip">點兩下放大・出示前把螢幕亮度調高</span><button class="tap" id="pmvDel">移除</button></div>
+</div>
 <!-- Toast、確認視窗、紅光 -->
 <style>
 .toast{position:fixed;left:50%;top:calc(var(--sat) + 10px);z-index:80;transform:translate(-50%,-140%);width:min(92vw,420px);background:var(--bar);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.25,.9,.3,1.2);display:flex;gap:10px;align-items:center}
@@ -968,6 +1035,8 @@ body.redm #red,body.redm #gray{display:block}
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmtPh=p=>{const d=String(p).replace(/\D/g,'');return /^09\d{8}$/.test(d)?d.replace(/(\d{4})(\d{3})(\d{3})/,'$1-$2-$3'):p};
+const nbx=h=>h.replace(/7-ELEVEN/g,'<span style="white-space:nowrap">7-ELEVEN</span>');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T=(d,t)=>new Date(`${d}T${t}:00+08:00`);
 const START=T('2026-12-18','09:15');
@@ -986,12 +1055,12 @@ const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2
 const PREP=[
  {k:'doc',n:'證件、許可與留守',c:'#007AFF',items:[
   ['d1','列印 2 份入園許可證紙本（S115038679）','入園、離園各投遞一份；放防水夾鏈袋'],
-  ['d2','入園許可證手機離線存檔','截圖＋PDF 存在相簿與「檔案」，山上沒訊號也打得開'],
+  ['d2','入園許可證存進 App','在「總覽」的入園許可證卡片按「匯入」，兩支手機各一次，山上沒訊號也能出示'],
   ['d3','黃禾嘉（嚕嚕 Hobee）身分證正本','服務站報到核對用，影本不行'],
   ['d4','鄧韻潔（嚕妹 Gibee）居留證正本','入園證登記的是居留證，報到核對用、影本不行；護照也建議帶著'],
   ['d5','確認留守人姓名與電話：鄧兆雯 0978-104-571','把行程、入園證號、預計 12/19 12:45 回到登山口傳給她，並約定逾時多久未報平安就報案'],
   ['d6','確認武陵農場入園與停車資訊','武陵收費站入園、雪山登山口停車場（2,140m）位置與停車規定'],
-  ['d7','查看最新高山氣象預報、開放情形與撤退門檻','中央氣象署登山預報、雪霸處網站 spnp.gov.tw，以及「裝備安全」分頁的撤退門檻'],
+  ['d7','查看最新高山氣象預報、開放情形與撤退門檻','中央氣象署登山預報、雪霸處網站 spnp.gov.tw，以及「安全」分頁的撤退門檻'],
   ['d8','手機下載離線地圖與 GPX 軌跡','GPX 已內建在 App 的 3D 地形；兩人手機另存一份離線地圖備援'],
   ['d9','下載「雪霸入園」App','可空中報到與離園簽退'],
   ['d10','辦妥登山保險','入園許可證「緊急災難處理」要求'],
@@ -1059,7 +1128,7 @@ const S=[
  {d:1,s:'02:30',e:'07:30',t:'住家出發 → 前往埔里、合歡山、梨山方向',m:['車程約 4.5～5h','導航'],nav:['qj','hs','tr'],x:['中途休息：約 04:00～04:30 在清境 7-11（統一超商清境商場）上廁所、伸展，這是上合歡山前最後的大型休息點','路線一般走國1／國3 → 國6 → 埔里 → 台14甲（合歡山）→ 大禹嶺 → 梨山 → 台7甲 → 武陵','出發前查公路局 1968：台14甲合歡山段遇降雪結冰可能預警封閉，封閉時改走宜蘭線並多留時間','注意晨霧、低溫與路面結霜，山路彎道減速','每 1.5～2 小時輪流開車與休息，暈車的人坐副駕']},
  {d:1,s:'07:30',e:'08:00',t:'沿途最後超商補給：7-ELEVEN 環山門市',m:['Day 1 早餐・午餐','導航'],nav:['hs','ls'],x:['在 7-ELEVEN 環山門市（台7甲，梨山往武陵途中）買 Day 1 早餐熱食、午餐御飯糰或三明治、行動糧與飲水','二樓有用餐區，可以坐著吃早餐','每人飲水補足，三六九營地水源以服務站現場說明為準','上廁所，最後一次有穩定網路就先傳訊給留守人','備案：7-ELEVEN 梨山門市（梨山賓館附近）']},
  {d:1,s:'08:00',e:'08:45',t:'抵達武陵農場 → 雪山登山口停車場',m:['2,140m','導航'],nav:['tr'],x:['武陵收費站入園後開到雪山登山口停車場','一套乾淨衣物、拖鞋、毛巾留在車上','綁好鞋帶、擦防曬、穿好排汗層，外套先別穿太多','車上不留貴重物品']},
- {d:1,s:'08:45',e:'09:15',t:'雪山登山口服務站報到整裝',m:['入園證 S115038679'],x:['核對入園證 S115038679 與兩人證件正本','詢問最新山況：步道結冰、圈谷積雪、三六九營地與水源','服務站在紙本入園證蓋認可章並收一份；用雪霸入園 App 空中報到者出示報到結果','傳訊給留守人鄧兆雯：已起登（用「裝備安全」分頁一鍵複製）','登山杖調好長度，拍一張起登照']},
+ {d:1,s:'08:45',e:'09:15',t:'雪山登山口服務站報到整裝',act:'permit',m:['入園證 S115038679'],x:['核對入園證 S115038679 與兩人證件正本','詢問最新山況：步道結冰、圈谷積雪、三六九營地與水源','服務站在紙本入園證蓋認可章並收一份；用雪霸入園 App 空中報到者出示報到結果','傳訊給留守人鄧兆雯：已起登（用「安全」分頁的報平安簡訊一鍵複製）','登山杖調好長度，拍一張起登照']},
  {d:1,s:'09:15',e:'10:35',t:'登山口 → 七卡山莊',m:['2.0K','2,460m','爬升約 320m'],x:['起步放慢，小步幅、穩呼吸，避免一開始就爆汗','覺得熱就先脫一層，汗濕的衣服到高處會讓人很冷','每 30～40 分鐘少量喝水','膝踝弱的人上坡就戴好護膝']},
  {d:1,s:'10:35',e:'10:55',t:'七卡山莊休息補給',m:['20 分鐘'],x:['喝溫水、補行動糧','調整外層衣物，休息時先加外套保暖','上廁所，檢查腳是否有磨擦點並先貼水泡貼']},
  {d:1,s:'10:55',e:'12:45',t:'七卡山莊 → 哭坡觀景台',m:['4.0K','3,000m','爬升約 540m'],x:['這段最陡，控制節奏，寧可慢不要停太久','上坡登山杖調短，呼吸配合步伐','每 30～40 分鐘短暫休息 3～5 分鐘','開始進入 3,000m，留意頭痛、噁心等高山症徵兆']},
@@ -1073,8 +1142,8 @@ const S=[
  {d:2,s:'05:45',e:'07:00',t:'圈谷陡升 → 登頂雪山主峰',m:['10.9K','3,886m','台灣第二高峰'],x:['碎石之字形陡坡，穩定節奏','低氧強風不宜久留，拍照約 10～15 分鐘就下撤','建議 07:30 是最晚折返時間，沒登頂也回頭','任一人出現嚴重高山症徵兆 → 立即下降']},
  {d:2,s:'07:00',e:'09:15',t:'雪山主峰下撤返回三六九臨時營地',m:['回營撤帳'],x:['碎石結霜防滑，下坡小步、側身、登山杖撐好','回營地吃行動糧補能量','完整撤帳：先收內帳、核對營釘數量，垃圾全部帶走','確認木棧板上沒有遺留物']},
  {d:2,s:'09:15',e:'11:30',t:'三六九營地經哭坡下至七卡山莊',m:['冷食行動糧'],x:['回東峰前還有一段上坡，別急','哭坡下坡注意膝蓋緩衝，護膝戴好','適時補水，邊走邊吃冷食行動糧']},
- {d:2,s:'11:30',e:'12:45',t:'七卡山莊返回雪山登山口服務站',m:['2,140m','報平安'],x:['回到登山口第一時間打給或傳訊給留守人鄧兆雯，報平安並解除留守','離園：投遞第二份入園許可證，或用雪霸入園 App 離園簽退','清點兩人裝備']},
- {d:2,s:'12:45',e:'19:30',t:'車上換穿乾淨衣物與拖鞋，自駕安全返抵住家',m:['下山大餐','導航'],nav:['home','ls','qj'],x:['換上乾淨衣物與拖鞋，濕衣物裝袋','下山大餐選項在「裝備安全」分頁','兩人都很累，輪流開車，每 1.5～2 小時休息','回程前再查一次台14甲路況','到家再傳一次訊息給留守人']}
+ {d:2,s:'11:30',e:'12:45',t:'七卡山莊返回雪山登山口服務站',act:'permit',m:['2,140m','報平安'],x:['回到登山口第一時間打給或傳訊給留守人鄧兆雯，報平安並解除留守','離園：投遞第二份入園許可證，或用雪霸入園 App 離園簽退','清點兩人裝備']},
+ {d:2,s:'12:45',e:'19:30',t:'車上換穿乾淨衣物與拖鞋，自駕安全返抵住家',m:['下山大餐','導航'],nav:['home','ls','qj'],x:['換上乾淨衣物與拖鞋，濕衣物裝袋','下山大餐選項在本頁最下方「下山大餐」','兩人都很累，輪流開車，每 1.5～2 小時休息','回程前再查一次台14甲路況','到家再傳一次訊息給留守人']}
 ].map((o,i)=>({...o,id:'s'+(i+1),n:i+1,a:T(o.d===1?'2026-12-18':'2026-12-19',o.s),b:T(o.d===1?'2026-12-18':'2026-12-19',o.e)}));
 
 /* ---------- 站點 ---------- */
@@ -1264,9 +1333,9 @@ function renderSched(){
   <div class="sl-h">${ckBtn(s.id,s.d===1?'var(--blue)':'var(--orange)')}
    <button class="tap" data-open="${s.id}" style="display:flex;gap:12px;flex:1;text-align:left;align-items:flex-start">
     <div class="sl-tm"><b>${s.s}</b><span>–${s.e}</span></div>
-    <div class="sl-m"><div class="ti">${s.n}) ${esc(s.t)}</div><div class="meta">${c?'<span class="tag b">進行中</span>':''}${s.m.map(m=>`<span class="tag">${esc(m)}</span>`).join('')}</div></div>${CHEV}
+    <div class="sl-m"><div class="ti">${s.n}) ${nbx(esc(s.t))}</div><div class="meta">${c?'<span class="tag b">進行中</span>':''}${s.m.map(m=>`<span class="tag">${esc(m)}</span>`).join('')}</div></div>${CHEV}
    </button></div>
-  <div class="sl-x"><div>${s.nav?routeBox(s.nav):''}${s.act?`<div style="padding:0 16px 12px"><button class="btn p tap" data-open-bs="${s.act}" style="width:100%">開啟攻頂輕裝檢查</button></div>`:''}<ul>${s.x.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`}).join('');
+  <div class="sl-x"><div>${s.nav?routeBox(s.nav):''}${s.act?`<div style="padding:0 16px 12px"><button class="btn p tap" ${s.act==='permit'?'data-permit="1"':`data-open-bs="${s.act}"`} style="width:100%">${s.act==='permit'?'出示入園許可證':'開啟攻頂輕裝檢查'}</button></div>`:''}<ul>${s.x.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`}).join('');
 }
 
 /* ---------- 總覽 ---------- */
@@ -1377,7 +1446,7 @@ function smsText(){const k=$('#smsKind').value,nowT=new Date().toLocaleTimeStrin
  return `【麻麻嚕嚕報平安】${nowT} Hobee（黃禾嘉）& Gibee（鄧韻潔）${m}。雪山主東峰・入園證 S115038679。若 12/19 18:00 前仍未收到下山訊息，請撥 119 或雪霸處 037-996100 通報。`}
 function renderSms(){const lv=ST.meta.leave||DEF_LEAVE,ph=(lv.phone||'').replace(/[^\d+]/g,''),t=smsText();
  $('#smsText').textContent=t;$('#bSms').href=`sms:${ph}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(t)}`;$('#bCall').href='tel:'+ph;
- $('#leaveNum').textContent=lv.name||lv.phone?`留守人：${lv.name||''} ${lv.phone||''}（若按鈕在此環境無法開啟，請直接撥打這個號碼）`:'尚未設定留守人';}
+ $('#leaveNum').textContent=lv.name||lv.phone?`留守人：${lv.name||''} ${fmtPh(lv.phone||'')}（若按鈕在此環境無法開啟，請直接撥打這個號碼）`:'尚未設定留守人';}
 function renderLeave(){const lv=ST.meta.leave||DEF_LEAVE;
  if(document.activeElement!==$('#lvName'))$('#lvName').value=lv.name||'';
  if(document.activeElement!==$('#lvPhone'))$('#lvPhone').value=lv.phone||'';
@@ -1890,7 +1959,7 @@ function renderLive(){const box=$('#live');if(!box)return;const st=liveState(),n
  else if(st.fix)next=`<div class="lv-next"><b>尚未進入步道</b><b class="r">${(st.f.d/1000).toFixed(1)} km</b><span>抵達雪山登山口後自動開始追蹤</span><span class="r">距步道</span></div>`;
  else{const nx=S.find(s=>s.a>n);next=`<div class="lv-next"><b>${nx?esc(nx.t.split('：')[0].split('（')[0]):'—'}</b><b class="r">${nx?(nx.d===1?'12/18 ':'12/19 ')+nx.s:''}</b><span>下一個時段</span><span></span></div>`}
  box.innerHTML=`<div class="lv-top"><span class="st"><i class="${st.fix?'':'off'}"></i>${esc(legTxt)}</span>${pill}</div>
- <div class="lv-mid"><div class="lv-k">${k!=null?k.toFixed(1):'—'}<small>K / 10.9</small></div><div class="lv-alt">海拔<b>${st.fix&&st.alt!=null?Math.round(st.alt).toLocaleString()+' m':'—'}</b>${st.pace!=null?`配速 ${st.pace<.2?'休息中':st.pace.toFixed(1)+' km/h'}`:(st.fix?`精度 ±${Math.round(st.acc)}m`:'')}</div></div>
+ <div class="lv-mid"><div class="lv-k">${k!=null?k.toFixed(1):'<span style="opacity:.55;letter-spacing:-.04em">--</span>'}<small>K / 10.9</small></div><div class="lv-alt">海拔<b>${st.fix&&st.alt!=null?Math.round(st.alt).toLocaleString()+' m':'—'}</b>${st.pace!=null?`配速 ${st.pace<.2?'休息中':st.pace.toFixed(1)+' km/h'}`:(st.fix?`精度 ±${Math.round(st.acc)}m`:'')}</div></div>
  <div class="lv-track">${k!=null?`<i style="width:${k/10.9*100}%"></i>`:''}${ticks}${k!=null?`<em style="left:${k/10.9*100}%"></em>`:''}</div>
  <div class="lv-ax"><span>登山口</span><span>東峰</span><span>369</span><span>主峰</span></div>${next}
  ${st.fix?'':'<button class="lv-btn tap" id="lvGo"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 11.3L20.5 4 13.2 21l-2-7.6z"/></svg>開始定位</button>'}`}
@@ -2364,6 +2433,45 @@ renderSun();renderHyd();renderAMS();renderTurn();renderDiff();renderLive();rende
 go(autoTab(),true);renderHero();if(!eco)loadWx();
 if(tab==='sched'){const c=slotNow(new Date());if(c){curDay=c.d;renderSched();renderTurn();setTimeout(()=>{const e=$('#sl-'+c.id);if(e)e.scrollIntoView({block:'center',behavior:'smooth'})},450)}}
 setInterval(tick,1000);
+
+/* ---------- 入園許可證（只存在本機 IndexedDB） ---------- */
+const PMT={f:null,url:null,mem:false};
+function pmtDB(){return new Promise((ok,no)=>{try{const r=indexedDB.open('mmll-permit',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
+async function pmtGet(){try{const db=await pmtDB();return await new Promise(ok=>{const q=db.transaction('f').objectStore('f').get('permit');q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function pmtPut(v){try{const db=await pmtDB();await new Promise((ok,no)=>{const t=db.transaction('f','readwrite');v?t.objectStore('f').put(v,'permit'):t.objectStore('f').delete('permit');t.oncomplete=ok;t.onerror=()=>no(t.error)});return true}catch(e){return false}}
+function pmtSetURL(){if(PMT.url){URL.revokeObjectURL(PMT.url);PMT.url=null}if(PMT.f)PMT.url=URL.createObjectURL(PMT.f.blob)}
+const pmtSize=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const pmtIsPdf=f=>/pdf/i.test(f.type)||/\.pdf$/i.test(f.name);
+function renderPermit(){const el=$('#pmtF');if(!el)return;const f=PMT.f;
+ const note=`<div class="pmt-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>${f?(PMT.mem?'這個環境不能長期保存，關閉後要重新匯入；放上 GitHub Pages 的版本會一直留在手機裡。':'只存在這支手機，不會上傳或同步；山上沒訊號也打得開。另一支手機請各自匯入一次。'):'PDF 或截圖都可以，只存在這支手機，不會上傳到網路。兩支手機各匯入一次。'}</span></div>`;
+ if(!f){el.innerHTML=`<button class="btn p tap" id="pmtAdd" style="width:100%"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>匯入許可證 PDF 或截圖</button>${note}`;return}
+ const pdf=pmtIsPdf(f),d=new Date(f.t);
+ el.innerHTML=`<button class="pmt-file tap" data-permit="1"><div class="th"${pdf?'':` style="background-image:url('${PMT.url}')"`}>${pdf?'PDF':''}</div><div class="tx"><b>${esc(f.name)}</b><span>${pdf?'PDF':'圖片'}・${pmtSize(f.size)}・${d.getMonth()+1}/${d.getDate()} 匯入</span></div>${CHEV}</button>
+ <div class="pmt-btns"><button class="btn p tap" data-permit="1">出示許可證</button><button class="btn q tap" id="pmtRe">更換</button></div>${note}`}
+async function pmtLoad(){const v=await pmtGet();if(v&&v.blob){PMT.f=v;pmtSetURL()}renderPermit()}
+async function pmtSave(file){if(!file)return;if(file.size>15*1048576){toast('檔案太大','請用 15 MB 以內的 PDF 或截圖');return}
+ const v={name:file.name||'入園許可證',type:file.type||'',size:file.size,t:Date.now(),blob:file};
+ const ok=await pmtPut(v);PMT.mem=!ok;PMT.f=v;pmtSetURL();renderPermit();haptic();toast('已匯入入園許可證',ok?'離線也能出示':'這次可用，關閉後需重新匯入')}
+function openPermit(){if(!PMT.f){$('#pmtIn').click();return}haptic();const sc=$('#pmvSc');sc.classList.remove('z');
+ sc.innerHTML=pmtIsPdf(PMT.f)?`<iframe src="${PMT.url}#toolbar=0&view=FitH" title="入園許可證 PDF"></iframe>`:`<img src="${PMT.url}" alt="入園許可證">`;
+ $('#pmvTip').textContent=pmtIsPdf(PMT.f)?'可用兩指放大・出示前把螢幕亮度調高':'點兩下放大・出示前把螢幕亮度調高';
+ $('#pmvShare').style.visibility=(navigator.canShare&&navigator.canShare({files:[new File([PMT.f.blob],PMT.f.name,{type:PMT.f.type})]}))?'visible':'hidden';
+ $('#pmv').classList.add('on');document.body.style.overflow='hidden'}
+function closePermit(){$('#pmv').classList.remove('on');document.body.style.overflow=BS.cur?'hidden':'';setTimeout(()=>{if(!$('#pmv').classList.contains('on'))$('#pmvSc').innerHTML=''},320)}
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('#pmtAdd')||t.closest('#pmtRe')){haptic();$('#pmtIn').click();return}
+ if(t.closest('[data-permit]')){e.preventDefault();e.stopPropagation();openPermit();return}
+ if(t.closest('#pmtCp')){const b=$('#pmtCp');haptic();(navigator.clipboard?navigator.clipboard.writeText('S115038679'):Promise.reject()).then(()=>{b.classList.add('ok');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';setTimeout(()=>{b.classList.remove('ok');b.innerHTML=PMT_CP},1400)}).catch(()=>toast('請長按編號複製','此環境不允許自動複製'))}
+},true);
+const PMT_CP=$('#pmtCp')?$('#pmtCp').innerHTML:'';
+$('#pmtIn').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';pmtSave(f)};
+$('#pmvX').onclick=closePermit;
+$('#pmvShare').onclick=async()=>{try{await navigator.share({files:[new File([PMT.f.blob],PMT.f.name,{type:PMT.f.type})],title:'入園許可證'})}catch(e){}};
+$('#pmvDel').onclick=()=>confirmBox('移除這支手機上的許可證？','只會刪除這支手機裡的檔案，之後可以再匯入。',async()=>{await pmtPut(null);PMT.f=null;pmtSetURL();closePermit();renderPermit()},'移除');
+{let lt=0;$('#pmvSc').addEventListener('pointerup',e=>{if(e.target.tagName!=='IMG')return;const n=Date.now();if(n-lt<300){const sc=$('#pmvSc'),r=e.target.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;const z=!sc.classList.contains('z');sc.classList.toggle('z',z);haptic();if(z)requestAnimationFrame(()=>setTimeout(()=>{const im=e.target;sc.scrollLeft=im.offsetWidth*fx-sc.clientWidth/2;sc.scrollTop=im.offsetHeight*fy-sc.clientHeight/2},300));lt=0}else lt=n})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pmv').classList.contains('on'))closePermit()});
+pmtLoad();
+
 }
 </script>
 </body>

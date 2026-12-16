@@ -1,5 +1,5 @@
 /* 麻麻嚕嚕・雪山主東峰 離線快取 */
-const CACHE='mmll-xueshan-v12';
+const CACHE='mmll-xueshan-v13';
 const SHELL=['./','./index.html','./manifest.webmanifest','./apple-touch-icon.png','./favicon-32.png','./icon-192.png','./icon-512.png','./maskable-512.png'];
 
 self.addEventListener('install',e=>{
